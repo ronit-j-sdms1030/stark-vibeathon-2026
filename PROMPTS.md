@@ -1363,3 +1363,26 @@ test it once
 ````text
 remove the layout just keep this aligned prioeprly the text on the left
 ````
+
+
+## Codex — editable layout, upper bookings, calendar and shared preview (2026-12-11 18:01 IST)
+
+```text
+give admin to change seats etc editable layout and right now th upper floor is not bookable change that
+```
+
+```text
+the admin can have a calnder that shows overlap and load % and stats
+```
+
+```text
+this table layout and the one on teh admin page need to match also check my table feature on the landing page redirect directly to the table layout
+```
+
+```text
+also i ned it so that this matches the layout i have inside and when i click on check my table redirect inside to the layout
+```
+
+The last two requests included screenshots showing the public 3D dining room and the separate landing illustration. They explicitly authorized replacing that illustration with the shared live room and changing Check my table to navigate directly to booking.
+
+Tool: OpenAI Codex. No sub-agents used. See docs/LAYOUT-AND-CALENDAR.md.

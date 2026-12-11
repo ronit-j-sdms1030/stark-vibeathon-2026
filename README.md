@@ -185,3 +185,36 @@ The approved implementation prompt is recorded in
 The additional `server/public-admin.test.ts` suite checks guest booking, data
 privacy, unauthorized access, admin sessions, invalid credentials, disabled
 signup, expiry, role checks, and competing public requests.
+
+
+## Layout, upper-floor bookings, and service calendar
+
+Admin navigation now includes **Layout & seats** and **Calendar & load**.
+
+- Drag tables or use arrow keys in the layout editor; edit seats (1–12), shape,
+  zone, floor, and booking availability. Add tables and save to publish. The 3D
+  preview uses the same room component and table coordinates as customer booking.
+- Existing reservations are protected: capacity cannot drop below a booked
+  party size, and a reserved table cannot be moved between floors or disabled.
+  Overlapping furniture, room boundaries, and service-area collisions are rejected.
+- The upper floor now has five real, bookable tables: U1 (8 seats), U2 and U3
+  (2 seats each), U4 and U5 (4 seats each). Both floors use the same transactional
+  booking checks. Existing databases migrate once without resetting reservations.
+- `PUT /api/layout` is admin-only. Customer table data refreshes on focus and
+  every 15 seconds, keeping published seat counts and layout positions current.
+- The calendar shows a seven-day load overview, per-table booking timeline,
+  cleanup buffers, peak occupancy, covers, and same-table conflict warnings.
+  Click a booking for guest details; filter by day and floor.
+- Scheduled load = union of active booked table-minutes (including cleanup)
+  divided by bookable table-minutes during opening hours. Completed visits are
+  shown but do not hold capacity. Simultaneous bookings at separate tables
+  count toward load and are not flagged as conflicts.
+- Landing preview: `/reserve?embed=room` renders the actual public room.
+  Check my table forwards date, time, party size, and duration to `/reserve`,
+  scrolling directly to the seating layout.
+
+The public, admin, and landing room views share the saved layout; the admin also
+shows physical service status, while customers see availability for their visit.
+
+Direct admin links: `/admin?view=layout` and `/admin?view=calendar`.
+See [docs/LAYOUT-AND-CALENDAR.md](docs/LAYOUT-AND-CALENDAR.md) for verification.

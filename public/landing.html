@@ -305,13 +305,21 @@ button,input,select{font:inherit;color:inherit}
 
   /* ---------- live room preview: fit the frame to its content so it has no inner scrollbar ---------- */
   const live = byId('live-room-preview');
+  // The embedded room has a fixed height of its own, so fitting to it cannot feed back into itself.
   const fitLive = () => {
     try {
-      const h = live.contentDocument && live.contentDocument.documentElement.scrollHeight;
+      const root = live.contentDocument && live.contentDocument.querySelector('.sf-room-embed');
+      const h = root ? Math.ceil(root.getBoundingClientRect().height) : 0;
       if (h > 300 && h < 1100) live.style.height = h + 'px';
     } catch { /* keep the CSS height */ }
   };
-  live.addEventListener('load', () => { fitLive(); setTimeout(fitLive, 1500); setTimeout(fitLive, 4000); });
+  live.addEventListener('load', () => {
+    fitLive(); setTimeout(fitLive, 1500); setTimeout(fitLive, 4000);
+    try {
+      const root = live.contentDocument.querySelector('.sf-room-embed');
+      if (root && 'ResizeObserver' in window) new ResizeObserver(fitLive).observe(root);
+    } catch { /* cross-origin or not ready: timers above still apply */ }
+  });
 
   /* ---------- open status, hours and the table check (real public API, books nothing) ---------- */
   const dateIn = byId('f-date'), timeIn = byId('f-time'), guestsIn = byId('f-guests'), lengthIn = byId('f-length');
