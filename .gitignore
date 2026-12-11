@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Secrets and local config (never commit these)
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+*.log
