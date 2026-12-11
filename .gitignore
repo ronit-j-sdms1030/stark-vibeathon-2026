@@ -22,3 +22,12 @@ out/
 .idea/
 .DS_Store
 *.log
+
+# Local SQLite database
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Local account database
+.data/

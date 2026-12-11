@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#262626">
+<meta name="description" content="SeatFlow: reserve a table at The Olive Room. Pick a time, see your table, no account needed.">
+<title>SeatFlow | Yes, we're open.</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{
+  --ochre:#8c6519;--ochre-hi:#a87c26;--ochre-lo:#6f4f12;--slate:#262626;--slate-lo:#1b1b1b;
+  --ivory:#f4efe6;--muted:rgba(244,239,230,.7);--accent:#d6a443;--line:rgba(244,239,230,.75);
+  --sans:Poppins,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  --stone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.16'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--slate);color:var(--ivory);font:400 15px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;border-top:8px solid var(--ochre)}
+a{color:inherit;text-decoration:none}
+img{display:block}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:var(--accent);color:#1b1b1b}
+.skip{position:fixed;left:16px;top:-60px;z-index:50;background:var(--accent);color:#1b1b1b;padding:10px 16px;font-weight:700;font-size:13px;transition:top .2s}
+.skip:focus{top:16px}
+.linen{background:var(--grain),radial-gradient(120% 90% at 30% 25%,var(--ochre-hi) 0%,var(--ochre) 45%,var(--ochre-lo) 100%)}
+.slate{background:var(--grain),var(--stone),linear-gradient(160deg,#2c2c2c 0%,#232323 60%,#1e1e1e 100%)}
+.eyebrow{margin:0;font:600 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+
+/* ---------- 1 hero: warm linen + plates | dark stone + copy ---------- */
+.hero{position:relative;min-height:max(100vh,640px);display:grid;grid-template-columns:1fr 1fr}
+.hero-l{position:relative;z-index:2}
+.hero-r{position:relative;z-index:1;display:flex;align-items:center;padding:120px 12% 120px 17%}
+.frame{position:absolute;left:0;top:0;width:92px;height:72%;border-right:1px solid var(--line);border-bottom:1px solid var(--line);z-index:3}
+.logo{position:absolute;left:0;top:22px;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:4;text-align:center}
+.logo svg{width:38px;height:38px}
+.logo b{font:800 12px/1 var(--sans);letter-spacing:.16em}
+.logo small{font:500 6.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.plate{position:absolute;aspect-ratio:1;border-radius:50%;overflow:hidden;border:12px solid #141414;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);background:#141414}
+.plate img{width:100%;height:100%;object-fit:cover;scale:var(--z,1.2)}
+.spin{animation:spin 140s linear infinite}
+.spin.rev{animation-direction:reverse;animation-duration:110s}
+@keyframes spin{to{rotate:360deg}}
+.p1{left:6%;top:7%;width:min(72%,520px);--z:1.55}
+.p2{left:73%;top:27%;width:min(42%,300px);--z:1.45}
+.p3{left:42%;bottom:-16%;width:min(60%,430px);--z:1.5}
+.leaf{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
+.lf1{left:68%;top:6%;width:min(14%,110px);transform:rotate(28deg)}
+.lf2{left:4%;bottom:5%;width:min(30%,190px);transform:rotate(-24deg)}
+.lf3{left:2%;bottom:9%;width:min(30%,190px);transform:rotate(-12deg) scaleX(-1)}
+.social{position:absolute;left:26px;bottom:30px;z-index:4;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.social a{width:28px;height:28px;border-radius:50%;background:var(--ivory);color:#1b1b1b;display:grid;place-items:center;transition:background .25s}
+.social a:hover{background:var(--accent)}
+.nav{position:absolute;top:0;left:0;right:64px;z-index:5;display:flex;justify-content:center;gap:clamp(18px,3.2vw,48px)}
+.nav a{display:block;padding:34px 14px 22px;font:600 13px/1 var(--sans);border:1px solid transparent;border-top:0;transition:border-color .25s,color .25s}
+.nav a:hover{color:var(--accent)}
+.nav a.on{border-color:var(--line)}
+.admin-box{position:absolute;top:0;right:0;z-index:5;width:64px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--ochre);font:600 8.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .25s}
+.admin-box:hover{background:var(--ochre-hi)}
+.hero-copy{max-width:420px}
+.yes{margin:0;font:300 clamp(34px,3.4vw,50px)/1 var(--sans)}
+.hero h1{margin:6px 0 0;font:700 clamp(50px,5.8vw,86px)/.95 var(--sans);letter-spacing:-.02em}
+.lede{margin:28px 0 0;font-size:14px;line-height:1.75;color:var(--muted);max-width:360px}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 38px;margin-top:36px;border:1px solid var(--ivory);font:600 15px/1 var(--sans);transition:background .3s,color .3s}
+.btn-line:hover{background:var(--ivory);color:#1b1b1b}
+.team{display:block;margin-top:18px;font-size:12px;color:var(--muted)}
+.team a{color:var(--ivory);border-bottom:1px solid rgba(244,239,230,.35)}
+.team a:hover{color:var(--accent);border-color:var(--accent)}
+.tag{position:absolute;right:22px;top:34%;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font:300 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.tag b{font-weight:700}
+.pager{position:fixed;right:28px;bottom:6vh;z-index:20;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.pager a{font:300 15px/1.25 var(--sans);opacity:.55;transition:all .3s var(--ease)}
+.pager a.on{font-size:28px;font-weight:600;opacity:1}
+.ld{animation:ld 1.1s var(--ease) both}
+.ld.d2{animation-delay:.15s}.ld.d3{animation-delay:.3s}.ld.d4{animation-delay:.45s}
+@keyframes ld{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.pop{animation:pop 1.3s var(--ease) both}
+@keyframes pop{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+
+/* ---------- 2 the room: revolving restaurant + road ---------- */
+.room{position:relative;padding:120px clamp(20px,6vw,96px) 110px;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.room h2,.steps-wrap h2{margin:18px 0 0;font:700 clamp(36px,3.8vw,56px)/1.02 var(--sans);letter-spacing:-.02em}
+.room-copy>p:not(.eyebrow){color:var(--muted);max-width:440px;margin:20px 0 0}
+.form{margin-top:30px;max-width:460px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;margin-bottom:8px;font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{width:100%;height:48px;padding:0 14px;background-color:rgba(0,0,0,.28);border:1px solid rgba(244,239,230,.18);color:var(--ivory);color-scheme:dark;font-size:14px;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .25s}
+.field select{padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE6' stroke-opacity='.7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field option{background:#222;color:var(--ivory)}
+.field input:focus,.field select:focus{border-color:var(--ivory)}
+.field input:focus-visible,.field select:focus-visible{outline:none}
+.btn-solid{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 30px;border:0;background:var(--accent);color:#1b1b1b;font:600 14px/1 var(--sans);cursor:pointer;transition:background .25s,opacity .25s}
+.btn-solid:hover{background:#e6b75a}
+.btn-solid:disabled{opacity:.6;cursor:progress}
+.form .btn-solid{margin-top:16px;width:100%}
+.fine{margin:12px 0 0;font-size:11.5px;color:rgba(244,239,230,.5)}
+.fstatus{margin:14px 0 0;color:var(--accent);font-size:14px;line-height:1.6}
+.fstatus[hidden],.freal[hidden]{display:none}
+.freal{display:inline-block;margin-top:10px;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.live{margin:0}
+.live-room{display:block;width:100%;height:640px;border:0;background:#0f1c28;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+
+/* ---------- 3 reserve ---------- */
+.steps-wrap{padding:110px clamp(20px,6vw,96px) 100px;color:var(--ivory)}
+.steps-wrap .eyebrow{color:#2a1d05}
+.steps{margin:44px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:30px 28px 32px;background:rgba(27,27,27,.55);border:1px solid rgba(244,239,230,.16)}
+.step b{display:block;font:700 40px/1 var(--sans);color:var(--accent)}
+.step h3{margin:18px 0 8px;font:600 20px/1.2 var(--sans)}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.ctas .btn-line{margin:0;background:rgba(27,27,27,.2)}
+.ctas .btn-solid{height:52px;padding:0 38px;background:#1b1b1b;color:var(--ivory);font-size:15px}
+.ctas .btn-solid:hover{background:#000}
+.foot{padding:70px clamp(20px,6vw,96px) 34px;background:var(--slate-lo)}
+.fgrid4{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+.fbrand{display:flex;align-items:center;gap:12px;font:800 16px/1 var(--sans);letter-spacing:.16em}
+.fbrand svg{width:30px;height:30px}
+.foot h3{margin:0 0 14px;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.foot p,.foot li{margin:0;font-size:14px;color:var(--muted)}
+.foot ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.foot a:hover{color:var(--accent)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(244,239,230,.1);font-size:12px;color:rgba(244,239,230,.45)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1s var(--ease)}
+.rv.d2{transition-delay:.12s}.rv.d3{transition-delay:.24s}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){.nav{display:none}}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-l{height:max(86vw,380px)}
+  .hero-r{padding:56px 20px 72px}
+  .frame{height:62%;width:76px}.logo{width:76px}
+  .p1{width:66%;left:4%;top:12%}.p2{width:38%;left:60%;top:30%}.p3{width:52%;left:30%;bottom:-10%}
+  .social,.tag,.pager,.lf3{display:none}
+  .room{grid-template-columns:1fr;padding:80px 20px}
+  .live-room{height:600px}
+  .steps-wrap{padding:80px 20px}
+  .steps,.fgrid4{grid-template-columns:1fr}
+  .foot{padding:56px 20px 28px}
+}
+@media (max-width:420px){.fgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .ld,.pop,.spin{animation:none!important}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+<!-- 1 HERO -->
+<section class="hero" id="home" data-i="0" aria-labelledby="hero-title">
+  <div class="hero-l linen">
+    <div class="frame" aria-hidden="true"></div>
+    <a class="logo" href="#home" aria-label="SeatFlow restaurant, back to the top">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="8"/><rect x="16" y="3" width="8" height="6" rx="2"/><rect x="16" y="31" width="8" height="6" rx="2"/><rect x="3" y="16" width="6" height="8" rx="2"/><rect x="31" y="16" width="6" height="8" rx="2"/></svg>
+      <b>SEATFLOW</b><small>Restaurant</small>
+    </a>
+    <div class="plate p1 pop" style="animation-delay:.1s"><img class="spin" src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=900&q=70&auto=format&fit=crop" alt="Shrimp spaghetti with cherry tomatoes and herbs, seen from above"></div>
+    <div class="plate p2 pop" style="animation-delay:.3s"><img class="spin rev" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=70&auto=format&fit=crop" alt="Bowl of grilled chicken, egg, corn, tomatoes and greens, seen from above"></div>
+    <div class="plate p3 pop" style="animation-delay:.5s"><img class="spin" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=70&auto=format&fit=crop" alt="Plate of fresh salad with avocado, chickpeas and tomatoes, seen from above"></div>
+    <svg class="leaf lf1" viewBox="0 0 60 120" aria-hidden="true"><path d="M30 2C52 30 56 78 30 118 4 78 8 30 30 2Z" fill="#47622e"/><path d="M30 6V116" stroke="#2f4520" stroke-width="1.5"/></svg>
+    <svg class="leaf lf2" viewBox="0 0 120 60" aria-hidden="true"><path d="M2 30C30 6 84 2 118 30 84 58 30 54 2 30Z" fill="#3f5a28"/><path d="M6 30H114" stroke="#2b3f1c" stroke-width="1.5"/></svg>
+    <ul class="social" aria-label="Social media">
+      <li><a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a></li>
+      <li><a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 10h8"/></svg></a></li>
+      <li><a href="#" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4l16 16M20 4L4 20"/></svg></a></li>
+      <li><a href="#" aria-label="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6Z"/></svg></a></li>
+    </ul>
+  </div>
+
+  <div class="hero-r slate">
+    <nav class="nav" aria-label="Main">
+      <a href="#home" class="on">Home</a>
+      <a href="#room">The room</a>
+      <a href="#reserve">How to book</a>
+      <a href="/reserve">Reserve</a>
+    </nav>
+    <a class="admin-box" href="/admin/login" aria-label="Admin sign in">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      Admin
+    </a>
+    <svg class="leaf lf3" viewBox="0 0 120 60" aria-hidden="true"><path d="M2 30C30 6 84 2 118 30 84 58 30 54 2 30Z" fill="#4a6630"/><path d="M6 30H114" stroke="#2f4520" stroke-width="1.5"/></svg>
+    <div class="hero-copy">
+      <p class="yes ld" id="yesLine">Yes!</p>
+      <h1 class="ld d2" id="hero-title">we're<br>open!</h1>
+      <p class="lede ld d3" id="heroLede">The Olive Room serves lunch and dinner from 12:00 PM to 11:00 PM. Pick a time, choose your table on our floor plan, and it's held for your whole visit.</p>
+      <div class="ld d4">
+        <a class="btn-line" href="/reserve">Reserve a table</a>
+        <span class="team">Restaurant team? <a href="/admin/login">Admin sign in</a></span>
+      </div>
+    </div>
+    <p class="tag" aria-hidden="true">#no<b>account</b>needed</p>
+  </div>
+</section>
+
+<!-- 2 THE ROOM -->
+<section class="room slate" id="room" data-i="1" aria-labelledby="room-title">
+  <div class="room-copy">
+    <p class="eyebrow rv">The room · live tables</p>
+    <h2 class="rv d2" id="room-title">See your table before you arrive.</h2>
+    <p class="rv d3">Explore the same live dining room you will use to book. Choose your date, time and party size, then check your table to open the full seating plan.</p>
+    <form class="form rv d3" id="finder" novalidate>
+      <div class="fgrid">
+        <div class="field"><label for="f-date">Date</label><input id="f-date" type="date" required></div>
+        <div class="field"><label for="f-time">Time</label><select id="f-time"></select></div>
+        <div class="field"><label for="f-guests">Guests</label><select id="f-guests"></select></div>
+        <div class="field"><label for="f-length">Visit length</label>
+          <select id="f-length"><option value="60">60 minutes</option><option value="90" selected>90 minutes</option><option value="120">120 minutes</option></select>
+        </div>
+      </div>
+      <button class="btn-solid" id="finderBtn" type="submit">Check my table</button>
+      <p class="fine">Checking holds nothing. Your table is booked only when you confirm it on the reservation page.</p>
+      <p class="fstatus" id="finderStatus" role="status" aria-live="polite" hidden></p>
+      <a class="freal" id="finderReal" href="/reserve" hidden>Continue to reservation →</a>
+    </form>
+  </div>
+  <figure class="live rv d2">
+    <iframe class="live-room" id="live-room-preview" title="Live SeatFlow dining room and table layout" src="/reserve?embed=room" loading="lazy"></iframe>
+  </figure>
+</section>
+
+<!-- 3 RESERVE -->
+<section class="steps-wrap linen" id="reserve" data-i="2" aria-labelledby="steps-title">
+  <p class="eyebrow rv">How to book</p>
+  <h2 class="rv d2" id="steps-title">Three steps to your table.</h2>
+  <ol class="steps">
+    <li class="step rv"><b>01</b><h3>Pick a moment</h3><p>Choose a date, an arrival time, your party size and how long you would like to stay.</p></li>
+    <li class="step rv d2"><b>02</b><h3>Choose your seat</h3><p>See every table on the floor plan or in 3D. Tables that cannot take your visit are marked unavailable.</p></li>
+    <li class="step rv d3"><b>03</b><h3>We keep it ready</h3><p>Your table is held for the whole visit plus 15 minutes to reset, and you get a booking reference.</p></li>
+  </ol>
+  <div class="ctas rv">
+    <a class="btn-solid" href="/reserve">Reserve a table</a>
+    <a class="btn-line" href="/admin/login">Admin sign in</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="fgrid4">
+    <div>
+      <div class="fbrand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="8"/><rect x="16" y="3" width="8" height="6" rx="2"/><rect x="16" y="31" width="8" height="6" rx="2"/><rect x="3" y="16" width="6" height="8" rx="2"/><rect x="31" y="16" width="6" height="8" rx="2"/></svg>SEATFLOW</div>
+      <p style="margin-top:14px">A calmer kind of dinner rush.</p>
+    </div>
+    <div><h3>Visit</h3><ul><li id="footName">The Olive Room</li><li>Pune</li><li id="footHours">12:00 PM – 11:00 PM</li></ul></div>
+    <div><h3>Guests &amp; team</h3><ul><li><a href="/reserve">Reserve a table</a></li><li><a href="/admin/login">Admin sign in</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li>[EMAIL ADDRESS]</li><li>[PHONE NUMBER]</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 SeatFlow</span><span>No account needed to reserve.</span></div>
+</footer>
+
+<nav class="pager" aria-label="Sections">
+  <a href="#home" class="on" aria-current="true">1</a>
+  <a href="#room">2</a>
+  <a href="#reserve">3</a>
+</nav>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const byId = (i) => document.getElementById(i);
+  const pad = (n) => String(n).padStart(2, '0');
+  const toMin = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+  const toHHMM = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+  const label = (m) => { const h = Math.floor(m / 60); return ((h % 12) || 12) + ':' + pad(m % 60) + ' ' + (h < 12 ? 'AM' : 'PM'); };
+  const addDays = (iso, n) => new Date(new Date(iso + 'T12:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
+  const api = async (path) => {
+    let res;
+    try { res = await fetch('/api/public/' + path, { headers: { Accept: 'application/json' } }); }
+    catch { throw new Error('offline'); }
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error((data && data.error && data.error.message) || 'offline');
+    return data;
+  };
+
+  /* ---------- reveal on scroll; content is never left hidden ---------- */
+  const rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+    rv.forEach((el) => io.observe(el));
+  } else rv.forEach((el) => el.classList.add('in'));
+
+  /* ---------- 1 2 3 pager and nav ---------- */
+  const pager = [...document.querySelectorAll('.pager a')];
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  const sections = [...document.querySelectorAll('[data-i]')];
+  const setActive = (i) => {
+    pager.forEach((a, j) => { a.classList.toggle('on', j === i); if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    navLinks.forEach((a, j) => a.classList.toggle('on', j === i));
+  };
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(Number(e.target.dataset.i)); }), { rootMargin: '-45% 0px -45% 0px' });
+    sections.forEach((s) => so.observe(s));
+  }
+
+  /* ---------- live room preview: fit the frame to its content so it has no inner scrollbar ---------- */
+  const live = byId('live-room-preview');
+  const fitLive = () => {
+    try {
+      const h = live.contentDocument && live.contentDocument.documentElement.scrollHeight;
+      if (h > 300 && h < 1100) live.style.height = h + 'px';
+    } catch { /* keep the CSS height */ }
+  };
+  live.addEventListener('load', () => { fitLive(); setTimeout(fitLive, 1500); setTimeout(fitLive, 4000); });
+
+  /* ---------- open status, hours and the table check (real public API, books nothing) ---------- */
+  const dateIn = byId('f-date'), timeIn = byId('f-time'), guestsIn = byId('f-guests'), lengthIn = byId('f-length');
+  const btn = byId('finderBtn'), status = byId('finderStatus'), real = byId('finderReal');
+  function fillForm(s, maxGuests) {
+    const open = toMin(s.openingTime), close = toMin(s.closingTime);
+    timeIn.replaceChildren();
+    for (let m = open; m + 60 <= close; m += 30) timeIn.add(new Option(label(m), toHHMM(m)));
+    guestsIn.replaceChildren();
+    for (let n = 1; n <= maxGuests; n++) guestsIn.add(new Option(n + (n === 1 ? ' guest' : ' guests'), String(n)));
+    guestsIn.value = '2';
+    let date = s.now.slice(0, 10);
+    let start = Math.ceil((toMin(s.now.slice(11, 16)) + 1) / 30) * 30;
+    if (start + s.defaultDurationMinutes > close) { date = addDays(date, 1); start = 19 * 60; }
+    start = Math.max(start, open);
+    dateIn.min = s.now.slice(0, 10);
+    dateIn.max = addDays(dateIn.min, s.maxBookingDaysAhead || 60);
+    dateIn.value = date;
+    timeIn.value = toHHMM(start);
+  }
+  const d = new Date();
+  fillForm({ openingTime: '12:00', closingTime: '23:00', defaultDurationMinutes: 90, now: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) }, 6);
+  Promise.all([api('settings'), api('tables')]).then(([s, data]) => {
+    fillForm(s, Math.max(1, ...data.tables.map((t) => t.capacity)));
+    const hours = label(toMin(s.openingTime)) + ' to ' + label(toMin(s.closingTime));
+    const nowMin = toMin(s.now.slice(11, 16));
+    const isOpen = nowMin >= toMin(s.openingTime) && nowMin < toMin(s.closingTime);
+    byId('yesLine').textContent = isOpen ? 'Yes!' : 'Sorry,';
+    byId('hero-title').innerHTML = isOpen ? 'we’re<br>open!' : 'we’re<br>closed.';
+    byId('heroLede').textContent = s.name + (isOpen ? ' is serving now. ' : ' opens again at ' + label(toMin(s.openingTime)) + '. ') + 'Lunch and dinner from ' + hours + '. Pick a time, choose your table on our floor plan, and it’s held for your whole visit.';
+    byId('footName').textContent = s.name;
+    byId('footHours').textContent = hours;
+  }).catch(() => {});
+
+  byId('finder').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!dateIn.value) { status.textContent='Choose a date for your visit.';status.hidden=false;dateIn.focus();return; }
+    const params=new URLSearchParams({date:dateIn.value,time:timeIn.value,partySize:guestsIn.value,durationMinutes:lengthIn.value});
+    window.location.assign('/reserve?'+params+'#public-room-title');
+  });
+})();
+</script>
+</body>
+</html>

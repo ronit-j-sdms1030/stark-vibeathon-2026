@@ -14,6 +14,8 @@ if [ "$(date +%s)" -lt "$START_EPOCH" ]; then
 fi
 
 prompt="$(printf '%s' "$input" | jq -r '.prompt // empty')"
+# Strip clipboard-paste wrapper tags; keep the pasted text itself.
+prompt="$(printf '%s' "$prompt" | sed -E '/^<\/?pasted_content( id="[^"]*")?>$/d')"
 if [ -z "$prompt" ]; then
   exit 0
 fi
